@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a1a">
+<title>Chúc Mừng Năm Mới 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#f4c35c;
+  --gold-soft:#ffe6a7;
+  --red:#d6433a;
+  --red-deep:#7e1f1f;
+  --cream:#fdf6e3;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;min-height:100%;}
+body{
+  font-family:"Be Vietnam Pro",sans-serif;
+  color:var(--cream);
+  background:linear-gradient(180deg,#4a1026 0%,#2a0a1a 45%,#150509 100%);
+  overflow-x:hidden;
+  position:relative;
+}
+.stars{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 80px, #fff, transparent),
+    radial-gradient(1px 1px at 150px 40px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 60px 130px, #fff, transparent),
+    radial-gradient(1px 1px at 180px 110px, #fff, transparent);
+  background-repeat:repeat; background-size:220px 200px;
+  opacity:.5; animation:twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.3;}to{opacity:.6;}}
+.moon{
+  position:fixed; top:6vh; right:8vw; width:90px; height:90px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fffdf3, #ffe9ab 60%, #f4c35c 100%);
+  box-shadow:0 0 60px 18px rgba(244,195,92,.35); z-index:0;
+}
+#fireworks{position:fixed; inset:0; z-index:1; pointer-events:none;}
+
+.lantern{position:fixed;z-index:3;font-size:2.2rem;transform-origin:top center;animation:swing 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));}
+.lantern.left{top:8px;left:4vw;}
+.lantern.right{top:8px;right:4vw;animation-delay:-1.6s;}
+@keyframes swing{0%,100%{transform:rotate(-7deg);}50%{transform:rotate(7deg);}}
+
+main.stage{position:relative; z-index:2; max-width:960px; margin:0 auto; padding:62px 16px 0; text-align:center;}
+.title-greet{
+  margin:0; font-size:clamp(1rem,3vw,1.25rem); font-weight:600; letter-spacing:.03em;
+  color:var(--gold-soft); opacity:.9;
+}
+.title-year{
+  margin:2px 0 6px; font-family:"Playfair Display",serif; font-weight:800;
+  font-size:clamp(2.8rem,11vw,4.4rem); line-height:1; color:var(--gold);
+  text-shadow:0 4px 26px rgba(244,195,92,.4);
+}
+.subtitle{
+  font-size:clamp(.92rem,2.4vw,1.02rem); color:#f3e3ea; opacity:.85;
+  max-width:34em; margin:0 auto 1.6rem; line-height:1.6;
+}
+.name-box{display:flex; flex-wrap:wrap; justify-content:center; gap:10px;}
+.name-box label{width:100%; font-size:.88rem; color:var(--gold-soft); opacity:.85;}
+#nameInput{
+  font-family:inherit; font-size:1rem; color:#3a2616;
+  padding:.68rem 1.1rem; border-radius:999px; border:2px solid var(--gold);
+  background:var(--cream); min-width:220px; text-align:center; outline:none;
+}
+#nameInput:focus{box-shadow:0 0 0 4px rgba(244,195,92,.35);}
+#nameInput.shake{animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.name-box[hidden]{display:none;}
+#okButton{position:relative; overflow:hidden; font-family:inherit; font-size:1rem; font-weight:700; letter-spacing:.08em; color:#7e1f1f; padding:.68rem 1.8rem; cursor:pointer;
+  border:2px solid #fff0b8; border-radius:999px;
+  background:linear-gradient(180deg,#fff6c9 0%,#ffd966 48%,#f0b429 52%,#ffd45c 100%);
+  box-shadow:0 4px 0 #a8740f, 0 8px 18px rgba(244,195,92,.5), inset 0 2px 3px rgba(255,255,255,.9);
+  text-shadow:0 1px 0 rgba(255,255,255,.7); transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;}
+#okButton::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent); animation:shine 2.4s ease-in-out infinite;}
+@keyframes shine{0%{left:-60%;}60%,100%{left:130%;}}
+#okButton:hover{transform:translateY(-2px); filter:brightness(1.06); box-shadow:0 6px 0 #a8740f, 0 12px 26px rgba(244,195,92,.7), inset 0 2px 3px rgba(255,255,255,.9);}
+#okButton:active{transform:translateY(3px); box-shadow:0 1px 0 #a8740f, 0 4px 10px rgba(244,195,92,.4), inset 0 2px 3px rgba(255,255,255,.9);}
+.hint{min-height:1.4em; font-size:.85rem; color:var(--gold-soft); margin:4px 0 6px; opacity:0; transition:opacity .3s ease;}
+.hint.show{opacity:1;}
+
+.trees-row{position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; margin-top:10px; padding:0 8px;
+  background:linear-gradient(180deg, transparent 0, transparent calc(100% - 70px), #5b3a1e calc(100% - 70px), #2b1a0d 100%);}
+.tree-col{flex:1 1 300px; max-width:400px;}
+.tree-label{margin:0; text-align:center; font-family:"Playfair Display",serif; font-size:1.15rem; font-weight:700; color:var(--gold);}
+.tree-box{position:relative; width:100%; aspect-ratio:360/460;}
+.tree-box canvas{position:absolute; inset:0; width:100%; height:100%;}
+
+.lixi{position:absolute; width:13%; aspect-ratio:5/8; margin-left:-6.5%; margin-top:18px; padding:0; border:1.5px solid var(--gold); border-radius:5px; cursor:pointer;
+  background:linear-gradient(105deg,#a50f14 0%,#e3262b 45%,#c4161c 70%,#8d0b10 100%);
+  box-shadow:0 6px 10px rgba(0,0,0,.45), inset 0 0 0 3px #c4161c, inset 0 0 0 4px rgba(255,214,110,.75);
+  transform-origin:50% -18px; animation:sway 3.4s ease-in-out infinite;}
+.lixi::before{content:""; position:absolute; left:50%; top:-19px; width:1.5px; height:19px; background:var(--gold);}
+.flap{position:absolute; left:0; right:0; top:0; height:30%; border-radius:3px 3px 50% 50%; background:linear-gradient(180deg,#d91f25,#a80f15); border-bottom:1.5px solid var(--gold); box-shadow:0 2px 3px rgba(0,0,0,.3);}
+.seal{position:absolute; left:50%; top:30%; transform:translate(-50%,-50%); width:68%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3bd,#f4c35c 55%,#b8862a); color:#8d0b10; display:flex; align-items:center; justify-content:center;
+  font-family:"Playfair Display",serif; font-weight:800; font-size:clamp(.6rem,2.6vw,.78rem);}
+.year{position:absolute; left:0; right:0; bottom:14%; color:#ffe08a; font-family:"Playfair Display",serif; font-weight:700; font-size:.66rem; text-align:center;}
+.tassel{position:absolute; left:50%; bottom:-20px; width:10px; height:18px; margin-left:-5px; background:repeating-linear-gradient(90deg,#f4c35c 0 1.5px,transparent 1.5px 3px); border-top:5px solid #f4c35c; border-radius:5px 5px 0 0;}
+.lixi:hover,.lixi:focus-visible{filter:brightness(1.18);}
+.lixi.opened{opacity:.65;}
+@keyframes sway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+.petal{position:fixed;top:-20px;z-index:1;pointer-events:none;will-change:transform;}
+
+.modal-overlay{
+  position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
+  padding:20px; background:rgba(10,5,10,.6); backdrop-filter:blur(4px);
+  opacity:0; transition:opacity .35s ease;
+}
+.modal-overlay[hidden]{display:none;}
+.modal-overlay.open{opacity:1;}
+.modal{
+  width:min(100%,460px); max-height:85vh; overflow-y:auto;
+  background:linear-gradient(180deg,#fff8e8,var(--cream)); color:#3a2616;
+  border-radius:18px; border:3px solid var(--gold); padding:2rem 1.6rem 1.8rem;
+  text-align:center; position:relative; transform:translateY(16px) scale(.95);
+  transition:transform .4s cubic-bezier(.2,.8,.25,1); box-shadow:0 30px 70px rgba(0,0,0,.4);
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-close{position:absolute; top:10px; right:14px; border:none; background:none; font-size:1.3rem; color:var(--red-deep); cursor:pointer; line-height:1;}
+.envelope-icon{font-size:2.6rem;margin-bottom:.4rem;}
+.slogan{font-family:"Playfair Display",serif; font-weight:700; font-size:clamp(1.25rem,4.5vw,1.6rem); color:var(--red-deep); margin:.2rem 0 1rem;}
+.wish-body{font-size:1rem; line-height:1.75; color:#4a3b2a; margin:0;}
+
+footer{position:relative;z-index:2;text-align:center;padding:14px 0 30px;font-size:.8rem;color:#e6c7d4;opacity:.7;}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+<canvas id="fireworks"></canvas>
+<span class="lantern left">🏮</span>
+<span class="lantern right">🏮</span>
+<div id="petals"></div>
+
+<main class="stage">
+  <p class="title-greet">🌸 Chúc Mừng Năm Mới 🌸</p>
+  <h1 class="title-year">2027</h1>
+  <p class="subtitle">Nhập tên của bạn rồi chạm vào một bao lì xì bất kỳ trên vườn cây tài lộc để nhận lời chúc dành riêng cho bạn trong năm mới.</p>
+
+  <div class="name-box">
+    <label for="nameInput">Tên của bạn</label>
+    <input id="nameInput" type="text" placeholder="Nhập tên của bạn..." maxlength="30">
+    <button id="okButton" type="button">OK</button>
+  </div>
+  <p class="hint" id="hint">Vui lòng nhập tên rồi bấm OK trước khi hái lộc nhé 🌸</p>
+</main>
+
+<div class="trees-row">
+  <div class="tree-col">
+    <div class="tree-box" data-type="mai"><canvas></canvas></div>
+    <p class="tree-label">Cây Mai Tài Lộc</p>
+  </div>
+  <div class="tree-col">
+    <div class="tree-box" data-type="dao"><canvas></canvas></div>
+    <p class="tree-label">Cây Đào May Mắn</p>
+  </div>
+  <div class="tree-col">
+    <div class="tree-box" data-type="quat"><canvas></canvas></div>
+    <p class="tree-label">Cây Quất Phúc Lộc</p>
+  </div>
+</div>
+
+<footer>Chạm vào từng bao lì xì để mở lời chúc — bạn có thể mở lại bất cứ lúc nào.</footer>
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+    <div class="envelope-icon">🧧</div>
+    <p class="slogan" id="modalSlogan"></p>
+    <p class="wish-body" id="modalBody"></p>
+  </div>
+</div>
+
+<script>
+var wishes = [
+  { slogan:"An Khang Thịnh Vượng", body:function(n){return "Chúc "+n+" bước sang năm 2027 với thật nhiều an khang và thịnh vượng. Mong rằng mọi lo toan của năm cũ sẽ ở lại phía sau, để "+n+" đón một năm mới đầy sức khỏe, bình an trong tâm hồn và một cuộc sống ngày càng sung túc, đủ đầy bên những người thân yêu.";} },
+  { slogan:"Vạn Sự Như Ý", body:function(n){return "Năm mới đến rồi, "+n+" ơi! Mong mọi dự định, mọi ước mơ của "+n+" trong năm 2027 đều suôn sẻ và hanh thông như ý nguyện. Dù con đường phía trước có thử thách gì, hãy luôn giữ vững niềm tin, vì những điều tốt đẹp nhất luôn đang chờ "+n+" ở phía trước.";} },
+  { slogan:"Tấn Tài Tấn Lộc", body:function(n){return "Gửi đến "+n+" lời chúc một năm 2027 tấn tài tấn lộc, công việc hanh thông, tiền vào như nước. Mong rằng mọi nỗ lực của "+n+" trong năm qua sẽ được đền đáp xứng đáng, và cánh cửa cơ hội mới sẽ luôn rộng mở để "+n+" tự tin tiến bước.";} },
+  { slogan:"Bình An May Mắn", body:function(n){return "Chúc "+n+" một năm 2027 bình an trong từng bước chân, may mắn trong từng quyết định. Mong mọi điều không may của năm cũ sẽ qua đi nhẹ nhàng như gió thoảng, nhường chỗ cho "+n+" đón nhận thật nhiều niềm vui bất ngờ và những cơ hội tốt lành trong năm mới.";} },
+  { slogan:"Hạnh Phúc Viên Mãn", body:function(n){return "Chúc "+n+" một năm mới 2027 ngập tràn tiếng cười và hạnh phúc viên mãn bên gia đình, bạn bè. Mong rằng mỗi sớm mai thức dậy, "+n+" đều cảm thấy lòng mình nhẹ nhõm, bình yên, và luôn có những người thương yêu ở bên cạnh để sẻ chia mọi buồn vui trong cuộc sống.";} },
+  { slogan:"Công Thành Danh Toại", body:function(n){return "Năm 2027 chúc "+n+" học tập và sự nghiệp đều thuận buồm xuôi gió, công thành danh toại. Mong những kiến thức "+n+" tích lũy hôm nay sẽ là nền móng vững chắc cho những thành công rực rỡ sau này, và "+n+" luôn giữ được ngọn lửa đam mê trên con đường mình đã chọn.";} },
+  { slogan:"Sức Khỏe Dồi Dào", body:function(n){return "Của cải quý giá nhất vẫn luôn là sức khỏe. Chúc "+n+" một năm 2027 thật dẻo dai, tràn đầy năng lượng, ăn ngon ngủ yên mỗi ngày. Mong "+n+" luôn biết yêu thương và chăm sóc bản thân thật tốt, để có đủ sức mạnh chinh phục mọi dự định phía trước.";} },
+  { slogan:"Gia Đình Sum Vầy", body:function(n){return "Năm 2027, chúc "+n+" luôn có những phút giây sum vầy ấm áp bên gia đình trong từng bữa cơm, từng câu chuyện nhỏ. Mong rằng dù đi đâu xa, "+n+" vẫn luôn nhớ về mái nhà thân thương, nơi luôn chào đón "+n+" trở về bằng tất cả yêu thương.";} },
+  { slogan:"Thành Công Rực Rỡ", body:function(n){return "Chúc "+n+" năm 2027 gặt hái thật nhiều thành công rực rỡ trong mọi việc mình theo đuổi. Mong rằng mỗi khó khăn "+n+" gặp phải chỉ là một bài học quý giá, giúp "+n+" trưởng thành hơn và vững vàng hơn trên con đường chinh phục những mục tiêu lớn lao của riêng mình.";} }
+];
+
+
+function circle(c, x, y, r, color){ c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); }
+function oval(c, x, y, rx, ry, angle, color){ c.fillStyle = color; c.beginPath(); c.ellipse(x, y, rx, ry, angle, 0, Math.PI*2); c.fill(); }
+function rand(min, max){ return min + Math.random()*(max-min); }
+function point(b, t){
+  var u = 1-t;
+  return { x:u*u*b[0] + 2*u*t*b[2] + t*t*b[4], y:u*u*b[1] + 2*u*t*b[3] + t*t*b[5] };
+}
+function branch(c, b){
+  for(var i = 0; i <= 90; i++){
+    var t = i/90, p = point(b, t), r = (b[6] + (b[7]-b[6])*t)/2;
+    circle(c, p.x, p.y, r, '#4a2c17');
+    circle(c, p.x - r*0.25, p.y, r*0.55, '#6e4526');
+  }
+}
+function blossom(c, x, y, r, petal, center){
+  var start = rand(0, 6);
+  for(var i = 0; i < 5; i++){
+    var a = start + i*Math.PI*2/5;
+    oval(c, x + Math.cos(a)*r*0.6, y + Math.sin(a)*r*0.6, r*0.58, r*0.46, a, petal);
+  }
+  circle(c, x, y, r*0.28, center);
+}
+function cluster(c, x, y, type){
+  var i;
+  if(type === 'quat'){
+    for(i = 0; i < 16; i++) oval(c, x+rand(-22,22), y+rand(-18,18), 8, 4, rand(0,3), ['#1f5c2c','#2e7d32','#43963f'][i%3]);
+    for(i = 0; i < 3; i++){
+      var fx = x+rand(-17,17), fy = y+rand(-13,13);
+      circle(c, fx, fy, 6, '#f07f13');
+      circle(c, fx-2, fy-2, 2, '#ffd27a');
+    }
+  } else {
+    var colors = type === 'mai' ? ['#ffd21f','#ffe45c','#f7b90a'] : ['#ff8fb4','#ffb3cc','#f56a9a'];
+    for(i = 0; i < 4; i++) oval(c, x+rand(-18,18), y+rand(-16,16), 6, 3, rand(0,3), '#5f8f36');
+    for(i = 0; i < 8; i++) blossom(c, x+rand(-19,19), y+rand(-16,16), rand(5,8.5), colors[i%3], type === 'mai' ? '#c4561a' : '#ffe27a');
+  }
+}
+function ingot(c, x, y, size){
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  var g = c.createLinearGradient(0, -14, 0, 14);
+  g.addColorStop(0, '#fff3b0'); g.addColorStop(0.5, '#f4bd2f'); g.addColorStop(1, '#a86f0c');
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(-28,-8);
+  c.quadraticCurveTo(-14,-2,-11,-6);
+  c.quadraticCurveTo(0,-20,11,-6);
+  c.quadraticCurveTo(14,-2,28,-8);
+  c.quadraticCurveTo(22,14,0,14);
+  c.quadraticCurveTo(-22,14,-28,-8);
+  c.fill();
+  oval(c, 0, -8, 8, 4, 0, '#ffe78a');
+  c.restore();
+}
+
+var mainBranches = [
+  [180,425, 150,330, 188,250, 34,18],
+  [182,300, 120,260,  45,215, 15,4],
+  [186,265, 140,170,  88, 85, 16,4],
+  [188,250, 215,140, 185, 45, 17,4],
+  [184,290, 250,215, 300, 95, 15,4],
+  [180,335, 265,300, 325,225, 13,4]
+];
+var hangPoints = [ point(mainBranches[1], 0.72), point(mainBranches[3], 0.55), point(mainBranches[5], 0.75) ];
+var words = ['Lộc','Phúc','Tài','An','Vui','Cát','Thọ','Phát','May'];
+var wishIndex = 0;
+
+document.querySelectorAll('.tree-box').forEach(function(box){
+  var type = box.getAttribute('data-type');
+  var cv = box.querySelector('canvas');
+  cv.width = 720; cv.height = 920;
+  var c = cv.getContext('2d');
+  c.scale(2, 2);
+  c.translate(18, 46);
+  c.scale(0.9, 0.9);
+
+  oval(c, 180, 430, 125, 24, 0, '#6b4423');
+  oval(c, 180, 424, 95, 15, 0, '#85572d');
+
+  mainBranches.forEach(function(b, n){
+    branch(c, b);
+    if(n === 0) return;
+    for(var t = 0.45; t < 1; t += 0.18){
+      var p = point(b, t);
+      var twig = [p.x, p.y, p.x+rand(-25,25), p.y-rand(5,30), p.x+rand(-38,38), p.y-rand(15,45), 5, 2];
+      branch(c, twig);
+      cluster(c, twig[4], twig[5], type);
+    }
+    cluster(c, b[4], b[5], type);
+    cluster(c, point(b,0.75).x, point(b,0.75).y, type);
+  });
+
+  for(var g = 0; g < 45; g++){
+    var gx = rand(62, 298), gy = rand(424, 452);
+    c.strokeStyle = '#5e9440'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx+rand(-5,5), gy-rand(7,15)); c.stroke();
+  }
+  ingot(c, 105, 432, 0.9);
+  ingot(c, 258, 434, 0.95);
+  ingot(c, 232, 446, 0.7);
+  ingot(c, 135, 446, 0.75);
+
+  hangPoints.forEach(function(p){
+    var btn = document.createElement('button');
+    btn.className = 'lixi';
+    btn.type = 'button';
+    btn.setAttribute('data-index', wishIndex);
+    btn.setAttribute('aria-label', 'Bao lì xì ' + (wishIndex+1));
+    btn.innerHTML = '<span class="flap"></span><span class="seal">' + words[wishIndex] + '</span><span class="year">2027</span><span class="tassel"></span>';
+    btn.style.left = ((18+p.x*0.9)/360*100) + '%';
+    btn.style.top = ((46+p.y*0.9)/460*100) + '%';
+    btn.style.animationDelay = (-wishIndex*0.5) + 's';
+    box.appendChild(btn);
+    wishIndex++;
+  });
+});
+
+var nameInput = document.getElementById('nameInput');
+var hint = document.getElementById('hint');
+var overlay = document.getElementById('modalOverlay');
+var modalSlogan = document.getElementById('modalSlogan');
+var modalBody = document.getElementById('modalBody');
+var modalClose = document.getElementById('modalClose');
+var lixiEls = document.querySelectorAll('.lixi');
+
+var userName = '';
+var nameBox = document.querySelector('.name-box');
+
+function shakeInput(){
+  hint.classList.add('show');
+  nameInput.classList.remove('shake');
+  void nameInput.offsetWidth;
+  nameInput.classList.add('shake');
+  nameInput.focus();
+}
+
+function confirmName(){
+  userName = nameInput.value.trim();
+  if(!userName){
+    shakeInput();
+    return;
+  }
+  nameBox.hidden = true;
+  hint.classList.remove('show');
+}
+
+document.getElementById('okButton').addEventListener('click', confirmName);
+nameInput.addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && !e.isComposing) confirmName();
+});
+
+function openWish(index, el){
+  if(!userName){
+    shakeInput();
+    return;
+  }
+  var w = wishes[index];
+  modalSlogan.textContent = w.slogan;
+  modalBody.textContent = w.body(userName);
+  overlay.hidden = false;
+  requestAnimationFrame(function(){overlay.classList.add('open');});
+  el.classList.add('opened');
+}
+
+lixiEls.forEach(function(el){
+  var idx = parseInt(el.getAttribute('data-index'), 10);
+  el.addEventListener('click', function(){openWish(idx, el);});
+});
+
+function closeModal(){
+  overlay.classList.remove('open');
+  setTimeout(function(){overlay.hidden = true;}, 350);
+}
+modalClose.addEventListener('click', closeModal);
+overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+var petalsWrap = document.getElementById('petals');
+var petalChars = ['🌸','✨','🪙'];
+for(var i = 0; i < 16; i++){
+  var p = document.createElement('span');
+  p.className = 'petal';
+  p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+  p.style.left = (Math.random()*100)+'vw';
+  p.style.fontSize = (0.8+Math.random()*0.8)+'rem';
+  p.style.animation = 'fall '+(8+Math.random()*10)+'s linear '+(Math.random()*10)+'s infinite';
+  petalsWrap.appendChild(p);
+}
+var fallStyle = document.createElement('style');
+fallStyle.textContent = '@keyframes fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:0;}10%{opacity:.9;}100%{transform:translateY(110vh) rotate(360deg);opacity:.7;}}';
+document.head.appendChild(fallStyle);
+
+var canvas = document.getElementById('fireworks');
+var fctx = canvas.getContext('2d');
+function resizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+var rockets = [];
+var particles = [];
+var flashes = [];
+var fwColors = ['#ffcf4d','#ff4d5e','#ff7ad9','#5ee7ff','#8dff6a','#b58cff','#ffffff','#ff9933'];
+var ROCKET_GRAVITY = 0.12;
+
+function randomColor(){ return fwColors[Math.floor(Math.random()*fwColors.length)]; }
+
+function launchRocket(){
+  var groundY = document.querySelector('.trees-row').getBoundingClientRect().bottom - 50;
+  var startY = Math.min(canvas.height, Math.max(groundY, canvas.height*0.7));
+  var targetY = canvas.height * rand(0.12, 0.35);
+  var x = canvas.width * rand(0.15, 0.85);
+  rockets.push({ x:x, y:startY, vx:rand(-0.7, 0.7), vy:-Math.sqrt(2*ROCKET_GRAVITY*(startY-targetY)), color:randomColor() });
+}
+
+function addParticle(x, y, angle, speed, color, decay, gravity, size){
+  particles.push({ x:x, y:y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed, color:color, life:1, decay:decay, gravity:gravity, size:size, drag:0.965 });
+}
+
+function explode(x, y, color){
+  var type = Math.floor(Math.random()*4);
+  var scale = Math.max(0.65, Math.min(1.25, canvas.width/1100));
+  var second = randomColor();
+  var i;
+  if(type === 0){
+    for(i = 0; i < 160; i++) addParticle(x, y, rand(0, Math.PI*2), rand(1, 9)*scale, color, rand(0.009, 0.016), 0.05, 2.6);
+    for(i = 0; i < 60; i++) addParticle(x, y, rand(0, Math.PI*2), rand(0.5, 4)*scale, '#ffffff', rand(0.015, 0.025), 0.05, 1.8);
+  } else if(type === 1){
+    for(i = 0; i < 90; i++) addParticle(x, y, i*Math.PI*2/90, 8*scale, color, 0.012, 0.04, 2.8);
+    for(i = 0; i < 60; i++) addParticle(x, y, i*Math.PI*2/60, 4.5*scale, second, 0.012, 0.04, 2.6);
+  } else if(type === 2){
+    for(i = 0; i < 170; i++) addParticle(x, y, rand(0, Math.PI*2), rand(1, 7)*scale, '#ffc95c', rand(0.006, 0.01), 0.07, 2);
+  } else {
+    for(i = 0; i < 200; i++) addParticle(x, y, rand(0, Math.PI*2), rand(6, 8.5)*scale, i%2 ? color : second, rand(0.01, 0.017), 0.05, 2.4);
+  }
+  flashes.push({ x:x, y:y, color:color, life:1 });
+}
+
+function launchRandomFireworks(){
+  var n = 1 + Math.floor(Math.random()*3);
+  for(var i = 0; i < n; i++) setTimeout(launchRocket, i*350);
+}
+
+function drawLine(x1, y1, x2, y2, color, width){
+  fctx.strokeStyle = color;
+  fctx.lineWidth = width;
+  fctx.lineCap = 'round';
+  fctx.beginPath();
+  fctx.moveTo(x1, y1);
+  fctx.lineTo(x2, y2);
+  fctx.stroke();
+}
+
+function updateFireworks(){
+  var i, p, oldX, oldY;
+  fctx.globalCompositeOperation = 'destination-out';
+  fctx.globalAlpha = 1;
+  fctx.fillStyle = 'rgba(0,0,0,0.18)';
+  fctx.fillRect(0, 0, canvas.width, canvas.height);
+  fctx.globalCompositeOperation = 'lighter';
+
+  for(i = flashes.length-1; i >= 0; i--){
+    p = flashes[i];
+    fctx.globalAlpha = p.life * 0.22;
+    var glow = fctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 220);
+    glow.addColorStop(0, p.color);
+    glow.addColorStop(1, 'transparent');
+    fctx.fillStyle = glow;
+    fctx.fillRect(p.x-220, p.y-220, 440, 440);
+    p.life -= 0.08;
+    if(p.life <= 0) flashes.splice(i, 1);
+  }
+
+  for(i = rockets.length-1; i >= 0; i--){
+    p = rockets[i];
+    oldX = p.x; oldY = p.y;
+    p.x += p.vx; p.y += p.vy; p.vy += ROCKET_GRAVITY;
+    fctx.globalAlpha = 1;
+    drawLine(oldX, oldY, p.x, p.y, '#ffe6a7', 3.5);
+    addParticle(p.x, p.y, rand(1.2, 1.9), rand(0.5, 2), '#ffb347', rand(0.04, 0.08), 0.03, 1.4);
+    if(p.vy >= -0.6){
+      explode(p.x, p.y, p.color);
+      rockets.splice(i, 1);
+    }
+  }
+
+  for(i = particles.length-1; i >= 0; i--){
+    p = particles[i];
+    oldX = p.x; oldY = p.y;
+    p.vx *= p.drag; p.vy *= p.drag; p.vy += p.gravity;
+    p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+    if(p.life <= 0){ particles.splice(i, 1); continue; }
+    var twinkle = p.life < 0.35 && Math.random() < 0.4;
+    fctx.globalAlpha = twinkle ? 0.15 : Math.min(1, p.life*1.5);
+    drawLine(oldX, oldY, p.x, p.y, p.color, p.size);
+  }
+}
+
+var lastFrame = 0;
+function animateFireworks(time){
+  if(time - lastFrame >= 15){
+    lastFrame = time;
+    updateFireworks();
+  }
+  requestAnimationFrame(animateFireworks);
+}
+setInterval(launchRandomFireworks, 10000);
+setTimeout(launchRandomFireworks, 800);
+requestAnimationFrame(animateFireworks);
+</script>
+</body>
+</html>
